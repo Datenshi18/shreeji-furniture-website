@@ -1,0 +1,128 @@
+Advanced Product Requirements Document (PRD)
+Furniture Showcase Website – Premium Frontend Build
+1. Product Vision
+• Create a premium luxury furniture showcase website.
+• Focus on visual storytelling and large imagery.
+• Allow users to explore products and contact the business easily.
+• No e■commerce functionality (no cart or payments).
+2. Target Experience
+• Website should feel similar to Apple or luxury furniture brands.
+• Smooth scrolling and elegant animations.
+• Minimalist layout with large whitespace.
+• High■quality imagery and typography.
+3. Core Technology Stack
+• React (required) with Next.js framework.
+• Tailwind CSS for styling.
+• Framer Motion for UI animations.
+• Lenis for smooth scrolling.
+• Lucide React for icons.
+• Optional GSAP ScrollTrigger for advanced scroll animations.
+4. Global Layout Structure
+• Navbar
+• Hero Section with scroll indicator
+• Featured Collection
+• Brand Story
+• Product Grid
+• Craftsmanship Section
+• Testimonials
+• Contact CTA
+• Footer
+5. Homepage Wireframe (Section Layout)
+• Hero: Fullscreen furniture image with headline and CTA.
+• Scroll Indicator: Animated arrow encouraging scroll.
+• Featured Section: 3 large product cards.
+• Brand Story: Image + text split layout.
+• New Arrivals: Product grid layout.
+• Craftsmanship: Material / design philosophy.
+• Testimonials: Customer reviews.
+• Contact CTA: Invite users to visit store or enquire.
+6. Product Page Wireframe
+• Grid layout showing furniture items.
+• Category filters on top.
+• Search bar for product names.
+• Each card shows image, title, and short description.
+7. Product Detail Page
+• Large image gallery.
+• Product name and description.
+• Material information.
+• Contact / enquiry button.
+• No price or dimension fields displayed.
+8. User Flow
+• User lands on homepage.
+• User scrolls through sections.
+• User explores featured products.
+• User opens product detail page.
+• User contacts business through enquiry form or WhatsApp.
+9. Animation System
+• Scroll reveal animation (fade + translate up).
+• Parallax background movement.
+• Apple■style scroll storytelling transitions.
+• Hover animations on product cards.
+• Animated scroll indicator arrow.
+10. Micro■Interactions
+• Product card zoom on hover.
+• Button hover elevation.
+• Image zoom when entering viewport.
+• Smooth page transitions.
+11. Design System
+• Typography: Playfair Display (headlines), Inter (body).
+• Color Palette:
+• Background #F7F5F2
+• Text #1A1A1A
+• Accent #B08A5B
+• Cards #FFFFFF
+12. Spacing System
+• Large whitespace for luxury feel.
+• Section padding: 120px top and bottom.
+• Consistent margins between elements.
+13. Responsive Layout Rules
+• Desktop: 3■4 column product grid.
+• Tablet: 2 columns.
+• Mobile: single column layout.
+• Navigation collapses into mobile menu.
+14. Accessibility
+• Readable font sizes.
+• Proper color contrast.
+• Alt text for all images.
+• Keyboard accessible navigation.
+15. Performance Optimization
+• Use optimized images.
+• Lazy load product images.
+• Use Next.js image optimization.
+• Minimize animation performance cost.
+16. Developer Component Architecture
+• Navbar component
+• Hero component
+• ScrollIndicator component
+• ProductCard component
+• ProductGrid component
+• CategoryFilter component
+• Testimonials component
+• ContactForm component
+• Footer component
+17. Folder Structure
+• src/components
+• src/sections
+• src/pages
+• src/data
+• src/styles
+18. Product Data Model
+• id
+• name
+• category
+• description
+• material
+• images
+• featured
+19. Launch Checklist
+• Responsive on all screen sizes.
+• Animations smooth and working.
+• Images optimized.
+• Contact form functioning.
+• All product pages accessible.
+20. Future Expansion
+• Admin dashboard for adding products.
+• CMS integration.
+• Advanced product filtering.
+• Product gallery zoom.
+• Customer reviews system.

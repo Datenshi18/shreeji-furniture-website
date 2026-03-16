@@ -1,0 +1,53 @@
+# Modern Furniture E-Commerce Website - Todo List
+
+## Phase 1: Project Initialization & Configuration
+- [ ] Initialize Next.js project
+- [ ] Install and configure Tailwind CSS
+- [ ] Install dependencies: Framer Motion, Lenis (smooth scrolling), Lucide React (icons), GSAP (ScrollTrigger)
+- [ ] Configure typography: Playfair Display / Cormorant Garamond for headings, Inter / Montserrat for body
+- [ ] Configure Tailwind theme with defined color palettes:
+  - Backgrounds: #F7F5F2 (or #F1EFEA), #CBC1B5
+  - Text/Dark: #1A1A1A (or #150D0A)
+  - Accents: #B08A5B (or #9E4114)
+  - Cards: #FFFFFF
+- [ ] Set up project folder structure (src/components, src/sections, src/pages, src/data, src/styles)
+- [ ] Define static product data model (JSON/mock data)
+
+## Phase 2: Core UI Components
+- [ ] Navbar/Global Header: Transparent to solid sticky header, logo, navigation links, mobile hamburger menu
+- [ ] Announcement Bar: Minimal text for updates
+- [ ] Footer: Multi-column layout, newsletter signup, social links, sitemap
+- [ ] Product Card: Clean design, no borders, subtle background tint, hover states (image zoom, elevation)
+- [ ] Scroll Indicator: Animated arrow component
+- [ ] Buttons & Inputs: Contact CTA buttons, category filters, search bar
+- [ ] Typography & Spacing System: Establish global 120px section padding, luxury whitespace usage
+
+## Phase 3: Homepage Build
+- [ ] Hero Section: Fullscreen imagery, parallax effect, headline, scroll indicator
+- [ ] Featured Collection: 3 large product cards showcasing top items
+- [ ] Brand Story / Craftsmanship: Image + text split layout focusing on materials
+- [ ] New Arrivals / Product Grid: Asymmetric grid layout, hover "Quick Add" interactions
+- [ ] Testimonials: Customer reviews section
+- [ ] Contact CTA: Invitation to visit store/enquire
+
+## Phase 4: Product & Inner Pages
+- [ ] Product Listing Page: Grid layout, top category filters, search input
+- [ ] Product Detail Page (PDP): Large image gallery, title, description, materials, Contact button, recommendations
+
+## Phase 5: Animations & Micro-Interactions
+- [ ] Setup Lenis for global smooth scrolling
+- [ ] Add scroll reveal animations (fade + translate up) for sections
+- [ ] Implement parallax background movements
+- [ ] Create Apple-style scroll storytelling transitions
+- [ ] Refine hover interactions (button elevation, card image zooms)
+
+## Phase 6: Responsive & Performance Polish
+- [ ] Responsive Layouts: 3-4 columns (desktop), 2 columns (tablet), 1 column with mobile menu
+- [ ] Asset Optimization: Convert all images to WebP, ensure Next.js Image component lazy loading
+- [ ] Accessibility check: Minimum 4.5:1 contrast ratio, alt text, keyboard navigation
+- [ ] Cross-browser and device testing
+
+## Phase 7: Pre-Launch
+- [ ] Final visual QA to ensure "high-end showroom" and breathable feel
+- [ ] Functional testing of the Contact/Enquiry Form and WhatsApp links
+- [ ] Deploy to hosting (e.g., Vercel)

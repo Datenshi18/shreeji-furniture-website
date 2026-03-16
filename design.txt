@@ -1,0 +1,65 @@
+Design Document: Modern Furniture E-Commerce Website
+1. Design Philosophy
+The core objective is to blend style, comfort, and conversion. The interface should feel "breathable," using ample white space and a warm, sophisticated color palette to evoke the feeling of a high-end physical showroom.
+
+2. Visual Identity
+2.1 Color Palette
+The palette is rooted in earth tones and soft neutrals to complement natural wood and fabric textures:
+
+Primary Background: #F1EFEA (Off-white/Bone)
+
+Secondary Background: #CBC1B5 (Warm Grey)
+
+Primary Accent: #9E4114 (Terracotta/Burnt Orange) – Used for CTAs and highlights.
+
+Typography/Dark Accents: #150D0A (Deep Charcoal/Near Black)
+
+Subtle Neutrals: #877D6A and #A48D6C (Muted Olive/Tan)
+
+2.2 Typography
+Headings: A sophisticated Serif font (e.g., Cormorant Garamond or Playfair Display) to convey luxury and timelessness.
+
+Body Copy: A clean, geometric Sans-Serif (e.g., Inter or Montserrat) for high legibility at smaller scales.
+
+3. Page Structure & Key Modules
+3.1 Hero Section
+Composition: Large, high-resolution lifestyle photography of furniture in a minimalist room setting.
+
+Typography: Overlaid bold serif headings with a clear, floating "Shop Collection" CTA.
+
+Interaction: Subtle parallax effect on the background image to add depth.
+
+3.2 Product Discovery Grid
+Layout: Asymmetric grid to avoid the "boxy" look of traditional e-commerce.
+
+Cards: Clean cards with no borders; images should have a slight background tint (#F1EFEA) to separate them from the main page background.
+
+Hover States: Reveal secondary product angles or "Quick Add" buttons on hover.
+
+3.3 Curated Collections / Stories
+Content: Sections dedicated to "Living Room," "Workspace," etc.
+
+Visuals: Mixing product shots with "editorial" content (e.g., descriptions of materials like oak or linen).
+
+4. User Experience (UX) Features
+Seamless Navigation: A transparent, sticky header that transitions to a solid background on scroll.
+
+Micro-interactions: Smooth fade-ins and "slide-up" animations as the user scrolls down the page to maintain a premium feel.
+
+Mobile Responsiveness: Prioritize a "thumb-friendly" design with a bottom-docked navigation bar or simplified hamburger menu.
+
+5. Technical Specifications
+Platform Recommendations: Webflow or Framer (for high-fidelity animations) or Shopify (for robust e-commerce backend).
+
+Image Optimization: All assets must be in WebP format to maintain high resolution without sacrificing page load speed.
+
+Accessibility: Maintain a minimum contrast ratio of 4.5:1 for all text elements against the neutral backgrounds.
+
+6. Component Checklist
+[ ] Global Header: Logo (left), Navigation (center), Icons (Cart/Search/Profile - right).
+
+[ ] Announcement Bar: Minimal text for shipping updates or discounts.
+
+[ ] Product Detail Page (PDP): Image gallery, material specifications, and "Style with" recommendations.
+
+[ ] Footer: Multi-column layout with Newsletter signup, Social links, and Sitemap.
