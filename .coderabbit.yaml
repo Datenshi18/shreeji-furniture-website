@@ -1,0 +1,11 @@
+reviews:
+  auto_review: true
+  review_drafts: true
+
+security:
+  scan_dependencies: true
+  scan_secrets: true
+
+languages:
+  typescript: true
+  javascript: true
