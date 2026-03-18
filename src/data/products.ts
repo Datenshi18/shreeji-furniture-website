@@ -89,3 +89,4 @@ export const getNewArrivals = (): Product[] => {
   return products.filter(product => !product.featured).slice(0, 3);
 };
 
+
