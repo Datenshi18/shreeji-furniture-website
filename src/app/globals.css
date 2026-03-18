@@ -11,7 +11,8 @@
   --font-sans: var(--font-inter);
 
   /* Spacing */
-  --spacing-section: 120px;
+  /* Scale padding from 80px on 320px screens to 160px on 1400px screens */
+  --spacing-section: clamp(5rem, 3.148rem + 7.407vw, 10rem);
 }
 
 /* Base styles */
@@ -22,6 +23,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
   
   h1, h2, h3, h4, h5, h6 {

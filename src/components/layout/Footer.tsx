@@ -35,13 +35,14 @@ export default function Footer() {
           <div>
             <h4 className="text-sm uppercase tracking-widest mb-6 border-b border-background/20 pb-4 inline-block">Newsletter</h4>
             <p className="text-sm opacity-70 mb-4">Subscribe to receive updates on new collections and exclusive event invitations.</p>
-            <form className="flex mt-2 border-b border-background/40 pb-2 focus-within:border-accent transition-colors">
+            <form className="flex mt-2 border-b border-background/40 pb-2 focus-within:border-accent transition-colors w-full">
               <input 
                 type="email" 
                 placeholder="EMAIL ADDRESS" 
+                aria-label="Email Address for Newsletter"
                 className="bg-transparent border-none outline-none text-sm w-full placeholder:text-background/50 placeholder:tracking-widest"
               />
-              <button type="submit" className="uppercase text-xs tracking-widest hover:text-accent transition-colors">
+              <button type="submit" aria-label="Subscribe to Newsletter" className="uppercase text-xs tracking-widest hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-background/50 rounded-sm px-2">
                 Join
               </button>
             </form>
@@ -52,9 +53,9 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center border-t border-background/10 pt-8 text-xs opacity-50 tracking-widest uppercase">
           <p>&copy; {new Date().getFullYear()} ShreeJi Furniture. All rights reserved.</p>
           <div className="flex gap-6 mt-4 md:mt-0">
-            <Link href="#" className="hover:text-accent transition-colors">Instagram</Link>
-            <Link href="#" className="hover:text-accent transition-colors">Pinterest</Link>
-            <Link href="#" className="hover:text-accent transition-colors">Facebook</Link>
+            <a href="https://www.instagram.com/shreeji_furniture_and_decors?igsh=dThwN24zc2hiZGVk&utm_source=qr" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/50 rounded-sm">Instagram</a>
+            <Link href="#" className="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/50 rounded-sm">Pinterest</Link>
+            <Link href="#" className="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/50 rounded-sm">Facebook</Link>
           </div>
         </div>
       </div>

@@ -19,10 +19,10 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
       transition={{ duration: 0.8, delay: index * 0.1, ease: "easeOut" }}
       className="group flex flex-col items-center text-center cursor-pointer"
     >
-      <Link href="/contact" className="w-full">
-        <div className="relative w-full aspect-[4/5] bg-[#EBE7E0] overflow-hidden mb-6 transition-shadow duration-700 group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)]">
+      <Link href="/contact" className="w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/50 rounded-sm block">
+        <div className="relative w-full aspect-[4/5] bg-[#EBE7E0] overflow-hidden mb-6 transition-all duration-[800ms] group-hover:shadow-[0_30px_60px_rgba(0,0,0,0.12)]">
           <motion.div 
-            className="w-full h-full transition-transform duration-700 ease-[0.21,0.47,0.32,0.98] group-hover:scale-105"
+            className="w-full h-full transition-transform duration-[1200ms] ease-[0.21,0.47,0.32,0.98] group-hover:scale-110"
           >
             {product.images[0] && (
               <Image 

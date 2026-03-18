@@ -27,27 +27,27 @@ export default function ContactPage() {
             Whether you have a question about our collections or wish to commission a bespoke piece, we invite you to start a conversation.
           </p>
 
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-8 mb-12 lg:mb-0">
             <div>
               <h3 className="text-xs uppercase tracking-widest opacity-60 mb-2">Showroom</h3>
               <p className="text-lg font-serif">By Appointment Only</p>
-              <p className="opacity-80">Gate No 2, Venice Mall, Gr.Noida,201310.</p>
+              <p className="opacity-80">Gate No 2, Venice Mall, Gr.Noida, 201310.</p>
             </div>
 
             <div>
               <h3 className="text-xs uppercase tracking-widest opacity-60 mb-2">Direct Contact</h3>
-              <p className="text-lg mb-1"><a href="mailto:enquiries@shreejifurniture.com" className="hover:text-accent transition-colors">shreejifurniture2024@gmail.com</a></p>
-              <p className="text-lg"><a href="tel:+1234567890" className="hover:text-accent transition-colors">+91 76682 87273</a></p>
+              <p className="text-lg mb-1"><a href="mailto:shreejifurniture2024@gmail.com" className="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/50 rounded-sm">shreejifurniture2024@gmail.com</a></p>
+              <p className="text-lg"><a href="tel:+1234567890" className="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/50 rounded-sm">+91 76682 87273</a></p>
             </div>
           </div>
         </div>
 
         {/* Contact Form */}
-        <div className="bg-card p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] h-full flex flex-col justify-center">
+        <div className="bg-card p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] h-full flex flex-col justify-center rounded-sm">
           {formStatus === 'success' ? (
             <div className="text-center py-12">
               <h3 className="text-3xl font-serif mb-4">Thank You</h3>
-              <p className="opacity-70 mb-8">We have received your message and an artisan will respond within 48 hours.</p>
+              <p className="opacity-70 mb-8">We have received your message and our team will respond within 48 hours.</p>
               <Button onClick={() => setFormStatus('idle')} variant="outline">Send Another</Button>
             </div>
           ) : (
@@ -57,8 +57,9 @@ export default function ContactPage() {
                 <input
                   type="text"
                   id="name"
+                  aria-label="Your Name"
                   required
-                  className="w-full bg-transparent border-b border-foreground/20 py-3 focus:outline-none focus:border-accent transition-colors"
+                  className="w-full bg-transparent border-b border-foreground/20 py-3 focus-visible:outline-none focus-visible:border-accent focus-visible:ring-0 transition-colors"
                 />
               </div>
 

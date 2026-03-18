@@ -12,7 +12,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = 'primary', size = 'md', className, children, ...props }, ref) => {
-    const baseStyles = "inline-flex items-center justify-center font-sans tracking-wide transition-all duration-300 ease-out";
+    const baseStyles = "inline-flex items-center justify-center font-sans tracking-wide transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground/50";
     
     const variants = {
       primary: "bg-foreground text-card hover:bg-accent hover:text-white uppercase text-sm",
@@ -34,8 +34,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <motion.button 
         ref={ref}
-        whileHover={shouldScale ? { y: -2 } : {}}
-        whileTap={shouldScale ? { y: 0 } : {}}
+        whileHover={shouldScale ? { y: -3, boxShadow: "0px 10px 20px rgba(0,0,0,0.08)" } : {}}
+        whileTap={shouldScale ? { y: 0, boxShadow: "0px 0px 0px rgba(0,0,0,0)" } : {}}
         className={cn(baseStyles, variants[variant], sizes[size], className)}
         {...(props as any)}
       >

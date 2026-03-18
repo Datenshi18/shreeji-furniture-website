@@ -15,10 +15,14 @@ export const RevealSection = forwardRef<HTMLElement, RevealSectionProps>(
     return (
       <motion.section
         ref={ref}
-        initial={{ opacity: 0, y: 40 }}
+        initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: "easeOut", delay }}
+        transition={{ 
+          duration: 1.2, 
+          ease: [0.21, 0.47, 0.32, 0.98], // Apple-style heavy ease out
+          delay 
+        }}
         className={cn("", className)}
         {...props}
       >
@@ -28,3 +32,4 @@ export const RevealSection = forwardRef<HTMLElement, RevealSectionProps>(
   }
 );
 RevealSection.displayName = "RevealSection";
+

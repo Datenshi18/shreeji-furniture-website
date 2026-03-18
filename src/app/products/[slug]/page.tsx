@@ -60,10 +60,10 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                <Button variant="primary" className="w-full">Enquire Now</Button>
              </Link>
              <a 
-               href={`https://wa.me/somephonenumber?text=I'm%20interested%20in%20the%20${product.name}`} 
+               href={`https://wa.me/917668287273?text=I'm%20interested%20in%20the%20${product.name}`} 
                target="_blank" 
                rel="noopener noreferrer"
-               className="flex-[0.5]"
+               className="flex-[0.5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/50 rounded-sm"
              >
                <Button variant="outline" className="w-full">WhatsApp</Button>
              </a>

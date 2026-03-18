@@ -17,7 +17,7 @@ export const products: Product[] = [
     category: "Chairs",
     material: "Solid oak wood, Premium Boucle Fabric",
     description: "Minimal handcrafted lounge chair with an ergonomic sloping backrest designed for profound comfort and conversational settings. The solid oak frame offers unwavering sturdiness while the boucle upholstery adds a layer of soft elegance.",
-    images: ["/images/products/oak-lounge-chair-1.webp", "/images/products/oak-lounge-chair-2.webp"],
+    images: ["/images/products/oak-lounge-chair-1.webp"],
     featured: true
   },
   {
@@ -27,7 +27,7 @@ export const products: Product[] = [
     category: "Sofas",
     material: "100% Belgian Linen, Ash Wood Frame",
     description: "A masterful balance of volume and lightness, this sofa features deep seats and rounded, sculpted lines. Covered in natural Belgian linen, it invites relaxation into the heart of your living room.",
-    images: ["/images/products/linen-sofa-1.webp", "/images/products/linen-sofa-2.webp"],
+    images: ["/images/products/linen-sofa-1.webp"],
     featured: true
   },
   {
@@ -62,12 +62,12 @@ export const products: Product[] = [
   },
   {
     id: 6,
-    slug: "arch-floor-lamp",
-    name: "Arch Floor Lamp",
-    category: "Lighting",
-    material: "Brushed Steel, Marble Base",
-    description: "An elegant sweeping arc of brushed steel anchored by a heavy marble base. This floor lamp illuminates your living space while acting as a striking architectural element.",
-    images: ["/images/products/arch-lamp-1.webp"],
+    slug: "oak-haven-bed",
+    name: "Oak Haven Bed",
+    category: "Beds",
+    material: "Solid Oak Wood, Premium Upholstered Fabric",
+    description: "A refined blend of comfort and craftsmanship, the Oak Haven Bed features a sturdy oak frame paired with a softly upholstered headboard. Designed for modern interiors, it brings warmth, balance, and restful elegance to your bedroom.",
+    images: ["/images/products/oak-haven-bed-1.webp"],
     featured: false
   }
 ];

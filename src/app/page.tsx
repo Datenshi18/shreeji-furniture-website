@@ -6,18 +6,20 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import { ScrollIndicator } from '@/components/ui/ScrollIndicator';
 import { ProductGrid } from '@/components/ui/ProductGrid';
-import { getFeaturedProducts } from '@/data/products';
+import { StoryScrollSection } from '@/components/layout/StoryScrollSection';
+import { getFeaturedProducts, getNewArrivals } from '@/data/products';
 
 export default function Home() {
   const featuredProducts = getFeaturedProducts();
+  const newArrivals = getNewArrivals();
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 1000], ["0%", "20%"]);
 
   const sectionReveal = {
-    initial: { opacity: 0, y: 40 },
+    initial: { opacity: 0, y: 50 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, margin: "-100px" },
-    transition: { duration: 0.8, ease: "easeOut" as const }
+    transition: { duration: 1.2, ease: [0.21, 0.47, 0.32, 0.98] as const }
   };
 
   return (
@@ -59,32 +61,8 @@ export default function Home() {
         <ScrollIndicator />
       </section>
 
-      {/* Brand Story Split Section */}
-      <motion.section 
-        {...sectionReveal}
-        className="py-section container mx-auto px-6 lg:px-12"
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          <div className="order-2 lg:order-1 aspect-[4/5] bg-[#EBE7E0] relative overflow-hidden group">
-             {/* Text placeholder for image */}
-             <div className="absolute inset-0 flex items-center justify-center text-accent/50 font-serif text-3xl">Craftsmanship</div>
-          </div>
-          <div className="order-1 lg:order-2 flex flex-col justify-center">
-            <h2 className="text-3xl lg:text-5xl mb-8 leading-tight">Mastering<br/>Material & Form</h2>
-            <p className="opacity-70 leading-relaxed mb-6">
-              Our philosophy is rooted in finding the perfect balance between organic materials and refined architectural lines. From sustainably sourced woods to meticulous joinery, every piece we create is designed to elevate your spatial experience.
-            </p>
-            <p className="opacity-70 leading-relaxed mb-10">
-              We don't just build furniture; we sculpt heirlooms that wear the passage of time elegantly, embracing the natural patina of living.
-            </p>
-            <div>
-              <Link href="/about">
-                <Button variant="outline">Our Story</Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </motion.section>
+      {/* Advanced Apple-style Story Scroll Section */}
+      <StoryScrollSection />
 
       {/* Featured Products */}
       <motion.section 
@@ -105,6 +83,67 @@ export default function Home() {
           </div>
           
           <ProductGrid products={featuredProducts} columns={3} />
+        </div>
+      </motion.section>
+
+      {/* New Arrivals Section */}
+      <motion.section 
+        {...sectionReveal}
+        className="py-section container mx-auto px-6 lg:px-12"
+      >
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+          <div>
+            <h2 className="text-3xl lg:text-5xl mb-4">New Arrivals</h2>
+            <p className="opacity-70 max-w-xl">
+              Fresh perspectives on classic forms. Explore our latest additions designed to inspire modern living spaces.
+            </p>
+          </div>
+          <Link href="/products?sort=newest">
+            <Button variant="link" className="pb-1 uppercase tracking-widest text-xs">Shop New</Button>
+          </Link>
+        </div>
+        
+        {/* Using ProductGrid to display new arrivals */}
+        <ProductGrid products={newArrivals} columns={3} />
+      </motion.section>
+
+      {/* Testimonials Section */}
+      <motion.section
+        {...sectionReveal}
+        className="py-section bg-secondary/10 relative overflow-hidden"
+      >
+        <div className="container mx-auto px-6 lg:px-12 text-center max-w-4xl relative z-10">
+          <div className="mb-12">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" className="mx-auto text-accent opacity-50" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14.017 18L14.017 10.609C14.017 4.905 17.748 1.039 23 0L23.995 2.151C21.563 3.068 20 5.789 20 8H24V18H14.017ZM0 18V10.609C0 4.905 3.748 1.038 9 0L9.996 2.151C7.563 3.068 6 5.789 6 8H9.983L9.983 18L0 18Z"/>
+            </svg>
+          </div>
+          <h3 className="text-2xl md:text-3xl lg:text-4xl leading-relaxed font-serif mb-8">
+            "The level of craftsmanship and attention to detail is truly exceptional. The Oak Lounge Chair has completely transformed the ambiance of our living room, providing both sculptural beauty and profound comfort."
+          </h3>
+          <p className="uppercase tracking-widest text-sm font-medium">Elena Rostova</p>
+          <p className="text-xs opacity-60 mt-1 uppercase tracking-widest">Interior Architect, NYC</p>
+        </div>
+      </motion.section>
+
+      {/* Contact CTA Section */}
+      <motion.section
+        {...sectionReveal}
+        className="py-section container mx-auto px-6 lg:px-12 text-center"
+      >
+        <div className="max-w-2xl mx-auto flex flex-col items-center">
+          <h2 className="text-4xl lg:text-6xl mb-6 font-serif">Visit Our Showroom</h2>
+          <p className="opacity-70 mb-10 leading-relaxed text-lg">
+            Experience the tactile reality of our collections. Schedule a private consultation with our design specialists to find the perfect pieces for your space.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
+            <Link href="/contact">
+              <Button variant="primary" size="lg" className="w-full sm:w-auto">Book Appointment</Button>
+            </Link>
+            <Link href="/products">
+              <Button variant="outline" size="lg" className="w-full sm:w-auto">View Catalog</Button>
+            </Link>
+          </div>
         </div>
       </motion.section>
 

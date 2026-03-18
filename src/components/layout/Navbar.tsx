@@ -5,13 +5,17 @@ import Link from 'next/link';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import { Menu, X, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 export default function Navbar() {
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  
   const pathname = usePathname();
+  const router = useRouter();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest > 50) {
@@ -20,6 +24,16 @@ export default function Navbar() {
       setIsScrolled(false);
     }
   });
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/products?search=${encodeURIComponent(searchQuery)}`);
+      setIsSearchOpen(false);
+      setMobileMenuOpen(false);
+      setSearchQuery('');
+    }
+  };
 
   const navLinks = [
     { name: 'Home', href: '/' },
@@ -62,7 +76,29 @@ export default function Navbar() {
 
           {/* Icons & Actions */}
           <div className="hidden md:flex items-center gap-6">
-            <button aria-label="Search" className="hover:text-accent transition-colors"><Search size={22} strokeWidth={1} /></button>
+            {isSearchOpen ? (
+              <form onSubmit={handleSearch} className="flex items-center relative">
+                <input 
+                  type="text" 
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="SEARCH..."
+                  autoFocus
+                  className="bg-transparent border-b border-foreground/30 focus:border-foreground outline-none pb-1 w-48 text-sm transition-colors uppercase tracking-widest placeholder:text-foreground/30 pr-6"
+                />
+                <button type="button" onClick={() => setIsSearchOpen(false)} className="absolute right-0 top-0 text-foreground/50 hover:text-foreground pb-1">
+                  <X size={16} />
+                </button>
+              </form>
+            ) : (
+              <button 
+                aria-label="Search" 
+                className="hover:text-accent transition-colors"
+                onClick={() => setIsSearchOpen(true)}
+              >
+                <Search size={22} strokeWidth={1} />
+              </button>
+            )}
             <Link href="/contact" className="text-sm uppercase tracking-widest hover:text-accent transition-colors border-b border-transparent hover:border-accent pb-1">
               Enquire
             </Link>
@@ -108,6 +144,28 @@ export default function Navbar() {
             </Link>
           </motion.div>
         ))}
+        
+        {/* Mobile Search */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: mobileMenuOpen ? 1 : 0, y: mobileMenuOpen ? 0 : 20 }}
+          transition={{ duration: 0.4, delay: mobileMenuOpen ? 0.3 + (navLinks.length * 0.1) : 0 }}
+          className="w-3/4 max-w-xs mt-8"
+        >
+          <form onSubmit={handleSearch} className="relative border-b border-foreground/30 pb-2 flex items-center w-full">
+            <input 
+              type="text" 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="SEARCH COLLECTION..."
+              aria-label="Search Collection"
+              className="bg-transparent outline-none w-full text-sm uppercase tracking-widest placeholder:text-foreground/50 pr-8 focus:placeholder:text-foreground"
+            />
+            <button type="submit" aria-label="Submit Search" className="absolute right-0 text-foreground/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/50 rounded-sm">
+              <Search size={20} strokeWidth={1} />
+            </button>
+          </form>
+        </motion.div>
       </motion.div>
     </>
   );
