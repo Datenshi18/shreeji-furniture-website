@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import Image from 'next/image';
 
 export function StoryScrollSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -38,33 +39,40 @@ export function StoryScrollSection() {
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
         
         {/* Background Layers */}
-        {/* We use colored shapes/gradients as "images" since we just have the hero-bg currently */}
         <motion.div 
           style={{ opacity: bgOpacity1, scale: imageScale }} 
           className="absolute inset-0 bg-[#EBE7E0] origin-center"
         >
-          {/* Decorative element substituting for material close-up */}
-          <div className="absolute inset-0 opacity-10 flex text-[40vh] uppercase items-center justify-center font-serif tracking-tighter mix-blend-multiply">
-            Wood
-          </div>
+          <Image 
+            src="/images/products/oak-lounge-chair-1.webp" 
+            alt="Wood detail" 
+            fill 
+            className="object-cover opacity-60 mix-blend-multiply"
+          />
         </motion.div>
 
         <motion.div 
           style={{ opacity: bgOpacity2, scale: imageScale }} 
           className="absolute inset-0 bg-[#D4CEC4] origin-center"
         >
-          <div className="absolute inset-0 opacity-10 flex text-[40vh] uppercase items-center justify-center font-serif tracking-tighter mix-blend-multiply">
-            Linen
-          </div>
+          <Image 
+            src="/images/products/linen-sofa-1.webp" 
+            alt="Linen detail" 
+            fill 
+            className="object-cover opacity-60 mix-blend-multiply"
+          />
         </motion.div>
 
         <motion.div 
           style={{ opacity: bgOpacity3, scale: imageScale }} 
           className="absolute inset-0 bg-[#C4BDB0] origin-center"
         >
-          <div className="absolute inset-0 opacity-10 flex text-[40vh] uppercase items-center justify-center font-serif tracking-tighter mix-blend-multiply">
-            Stone
-          </div>
+          <Image 
+            src="/images/products/monolith-table-1.webp" 
+            alt="Stone detail" 
+            fill 
+            className="object-cover opacity-60 mix-blend-multiply"
+          />
         </motion.div>
 
         {/* Overlay to ensure text readability */}

@@ -1,4 +1,4 @@
-import { Product } from '@/data/products';
+import { Product } from '@/lib/supabase';
 import { ProductCard } from './ProductCard';
 import { cn } from '@/lib/utils';
 

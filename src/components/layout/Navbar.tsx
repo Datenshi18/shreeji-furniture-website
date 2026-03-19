@@ -83,10 +83,11 @@ export default function Navbar() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="SEARCH..."
+                  aria-label="Search items"
                   autoFocus
                   className="bg-transparent border-b border-foreground/30 focus:border-foreground outline-none pb-1 w-48 text-sm transition-colors uppercase tracking-widest placeholder:text-foreground/30 pr-6"
                 />
-                <button type="button" onClick={() => setIsSearchOpen(false)} className="absolute right-0 top-0 text-foreground/50 hover:text-foreground pb-1">
+                <button type="button" aria-label="Close search" onClick={() => setIsSearchOpen(false)} className="absolute right-0 top-0 text-foreground/50 hover:text-foreground pb-1">
                   <X size={16} />
                 </button>
               </form>

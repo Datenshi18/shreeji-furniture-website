@@ -37,7 +37,7 @@ export default function ContactPage() {
             <div>
               <h3 className="text-xs uppercase tracking-widest opacity-60 mb-2">Direct Contact</h3>
               <p className="text-lg mb-1"><a href="mailto:shreejifurniture2024@gmail.com" className="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/50 rounded-sm">shreejifurniture2024@gmail.com</a></p>
-              <p className="text-lg"><a href="tel:+1234567890" className="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/50 rounded-sm">+91 76682 87273</a></p>
+              <p className="text-lg"><a href="tel:+917668287273" className="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/50 rounded-sm">+91 76682 87273</a></p>
             </div>
           </div>
         </div>

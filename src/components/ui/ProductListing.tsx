@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
-import { Product } from '@/data/products';
+import { Product } from '@/lib/supabase';
 import { ProductGrid } from '@/components/ui/ProductGrid';
 import { RevealSection } from '@/components/layout/RevealSection';
 

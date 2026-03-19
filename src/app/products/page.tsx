@@ -1,4 +1,4 @@
-import { products } from '@/data/products';
+import { getProducts } from '@/lib/supabase';
 import { ProductListing } from '@/components/ui/ProductListing';
 
 export const metadata = {
@@ -6,6 +6,7 @@ export const metadata = {
   description: 'Explore our full collection of premium finely crafted luxury furniture.',
 };
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const products = await getProducts();
   return <ProductListing initialProducts={products} />;
 }

@@ -6,11 +6,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 interface ProductGalleryProps {
-  images: string[];
-  productName: string;
+  images?: string[] | string | null;
+  productName?: string;
 }
 
-export function ProductGallery({ images, productName }: ProductGalleryProps) {
+export function ProductGallery({ images: rawImages, productName = "Product" }: ProductGalleryProps) {
+  let imagesArray: string[] = [];
+  if (Array.isArray(rawImages)) {
+    imagesArray = rawImages;
+  } else if (typeof rawImages === 'string') {
+    imagesArray = rawImages.replace(/[{}"'[\]]/g, '').split(',').map(s => s.trim()).filter(Boolean);
+  }
+
+  imagesArray = imagesArray.map(img => img.includes('/images/products') ? img : `/images/products/${img}`);
+  const images = imagesArray.length > 0 ? imagesArray : ["https://via.placeholder.com/500x500?text=No+Image"];
+
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
@@ -51,6 +61,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
             <button
               key={idx}
               onClick={() => setActiveIndex(idx)}
+              aria-label={`View ${productName} image ${idx + 1}`}
               className={cn(
                 "relative w-24 aspect-square flex-shrink-0 bg-[#EBE7E0] overflow-hidden transition-all duration-300",
                 activeIndex === idx ? "ring-1 ring-foreground ring-offset-2" : "opacity-60 hover:opacity-100"

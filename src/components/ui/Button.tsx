@@ -34,8 +34,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <motion.button 
         ref={ref}
-        whileHover={shouldScale ? { y: -3, boxShadow: "0px 10px 20px rgba(0,0,0,0.08)" } : {}}
-        whileTap={shouldScale ? { y: 0, boxShadow: "0px 0px 0px rgba(0,0,0,0)" } : {}}
+        whileHover={shouldScale ? { y: -2, scale: 1.02, boxShadow: "0 20px 40px -10px rgba(0,0,0,0.15)" } : {}}
+        whileTap={shouldScale ? { y: 1, scale: 0.98, boxShadow: "0 5px 10px rgba(0,0,0,0.05)" } : {}}
+        transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
         className={cn(baseStyles, variants[variant], sizes[size], className)}
         {...(props as any)}
       >
