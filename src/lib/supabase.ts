@@ -32,15 +32,34 @@ function normaliseImages(raw: unknown): string[] {
 }
 
 // ─── Transform a row from Supabase into our Product type ─────────
+const fallbackImages: Record<string, string> = {
+  'oak-lounge-chair': 'oak-lounge-chair-1.webp',
+  'linen-sculpted-sofa': 'linen-sofa-1.webp',
+  'monolith-coffee-table': 'monolith-table-1.webp',
+  'curved-walnut-credenza': 'walnut-credenza-1.webp',
+  'woven-cane-dining-chair': 'cane-dining-chair-1.webp',
+  'oak-haven-bed': 'oak-haven-bed-1.webp',
+};
+
 function toProduct(row: Record<string, unknown>): Product {
+  const slug = String(row.slug ?? '');
+  const images = normaliseImages(row.images);
+  
+  // Fallback if the Supabase images column is empty or null due to import issues
+  if (images.length === 0 && slug && fallbackImages[slug]) {
+    images.push(fallbackImages[slug]);
+  } else if (images.length === 0 && slug) {
+    images.push(`${slug}-1.webp`);
+  }
+
   return {
     id: String(row.id ?? ''),
     name: String(row.name ?? ''),
-    slug: String(row.slug ?? ''),
+    slug,
     category: String(row.category ?? ''),
     description: String(row.description ?? ''),
     material: String(row.material ?? ''),
-    images: normaliseImages(row.images),
+    images,
     featured: Boolean(row.featured),
     created_at: row.created_at ? String(row.created_at) : undefined,
   };

@@ -1,7 +1,7 @@
 import { getProducts } from '@/lib/supabase';
 import { ProductListing } from '@/components/ui/ProductListing';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Collection | ShreeJi Furniture',

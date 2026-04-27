@@ -6,7 +6,7 @@ import { ProductGallery } from '@/components/ui/ProductGallery';
 import { RevealSection } from '@/components/layout/RevealSection';
 
 // Revalidate product pages every 60 seconds (ISR)
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export async function generateStaticParams() {
   const products = await getProducts();
