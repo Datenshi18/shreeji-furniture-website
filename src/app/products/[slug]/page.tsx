@@ -5,6 +5,9 @@ import { getProductBySlug, getProducts } from '@/lib/supabase';
 import { ProductGallery } from '@/components/ui/ProductGallery';
 import { RevealSection } from '@/components/layout/RevealSection';
 
+// Revalidate product pages every 60 seconds (ISR)
+export const revalidate = 60;
+
 export async function generateStaticParams() {
   const products = await getProducts();
   return products.map((product) => ({

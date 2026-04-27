@@ -1,6 +1,8 @@
 import { getProducts } from '@/lib/supabase';
 import { ProductListing } from '@/components/ui/ProductListing';
 
+export const revalidate = 60;
+
 export const metadata = {
   title: 'Collection | ShreeJi Furniture',
   description: 'Explore our full collection of premium finely crafted luxury furniture.',
